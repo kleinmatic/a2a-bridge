@@ -13,7 +13,9 @@ RUFF    := $(VENV)/bin/ruff
 # the file, so these targets work from the repo root.
 DEMO       := examples/librechat
 DEMO_FILE  := $(DEMO)/compose.yaml
-COMPOSE    := docker compose -f $(DEMO_FILE)
+# A gitignored compose.override.yaml, if present, layers local changes on top.
+DEMO_LOCAL := $(wildcard $(DEMO)/compose.override.yaml)
+COMPOSE    := docker compose -f $(DEMO_FILE) $(if $(DEMO_LOCAL),-f $(DEMO_LOCAL))
 
 .DEFAULT_GOAL := help
 

@@ -11,3 +11,10 @@ build/
 *.sqlite3
 agents.yml
 .env
+
+# Local-only LibreChat customizations (a deployment's branding, kiosk mode,
+# shared demo login). Layered on by compose.override.yaml; see the Makefile.
+examples/librechat/compose.override.yaml
+examples/librechat/librechat.local.yaml
+examples/librechat/index-kiosk.html
+examples/librechat/kiosk/
